@@ -61,6 +61,8 @@ def main():
     dates = sorted(trades["date"].unique())
     x = pd.to_datetime(dates)
     for v, g in trades.groupby("variant"):
+        if v == "long_every_window":   # not comparable (see report); kept in the table only
+            continue
         g = g.sort_values("date")
         eq = (1 + g["net"]).cumprod().tolist()
         ax.step(pd.to_datetime(g["date"]), eq, where="post", label=v, color=COL.get(v), lw=1.6 if v.startswith("llm") else 1.2)
@@ -147,6 +149,20 @@ def main():
     (out / "examples.json").write_text(json.dumps(examples, indent=1, ensure_ascii=False), encoding="utf-8")
     (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
+    # --- dated decision log: every variant, every date, with the later outcome (spreadsheet-friendly)
+    rows = []
+    for v in ("technical_only", "llm_no_text", "llm_masked", "llm_full"):
+        for d in load_decisions(cfg, v):
+            t = tr.loc[(v, d["decision_date"])]
+            rows.append({"decision_date": d["decision_date"], "kind": kinds[d["decision_date"]], "variant": v,
+                         "action": d["action"], "llm_action_before_veto": d.get("original_action", d["action"]),
+                         "confidence": d.get("confidence"), "veto": d.get("veto_applied"),
+                         "evidence_ids": ";".join(d.get("evidence_ids", [])),
+                         "close_t": round(float(t["entry"]), 4), "position_size": round(float(t["size"]), 4),
+                         "stock_return_5d": round(float(t["buyhold_5d"]), 6), "stopped": bool(t["stopped"]),
+                         "net_return": round(float(t["net"]), 6)})
+    pd.DataFrame(rows).sort_values(["decision_date", "variant"]).to_csv(out / "decision_log.csv", index=False)
+
     # --- evidence register
     used = {}
     for v in ("llm_full", "llm_masked"):
@@ -169,6 +185,17 @@ def main():
               f"- model: `{cfg['llm']['model']}` served by llama.cpp (OpenAI-compatible `/v1/chat/completions`)\n"
               f"- temperature {cfg['llm']['temperature']}, seed {cfg['llm']['seed']}, max_tokens {cfg['llm']['max_tokens']}, "
               "response_format = json_schema (strict)\n- every call (prompt, response, reasoning, usage, timestamp): `outputs/llm_log.jsonl`\n")
+    # representative logged input/output: the first valid call of each stage for the full variant
+    pp.append("\n## Representative logged calls (verbatim from `outputs/llm_log.jsonl`, user prompt truncated)\n")
+    shown = set()
+    for r in log:
+        key = r["stage"]
+        if r.get("valid") and r["variant"] == "llm_full" and key not in shown:
+            shown.add(key)
+            u = r["user"] if len(r["user"]) < 2500 else r["user"][:2500] + "\n[... truncated ...]"
+            pp.append(f"\n### {key} — decision date {r['decision_date']}, attempt {r['attempt']}, "
+                      f"latency {r.get('latency_s')} s, usage {r.get('usage')}\n\n**User prompt:**\n\n```\n{u}\n```\n\n"
+                      f"**Model output (JSON):**\n\n```json\n{r['response_content']}\n```\n")
     (out / "prompt_pack.md").write_text("".join(pp), encoding="utf-8")
     print(json.dumps(summary, indent=1))
 

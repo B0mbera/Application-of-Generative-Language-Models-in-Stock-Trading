@@ -62,6 +62,24 @@ def _body_without_cover(txt: str) -> str:
     return txt[m.start():] if m else txt
 
 
+def _primary_items_only(txt: str) -> str:
+    """Item text of the 8-K itself: drop the cover page, and the exhibit list / signature block at the end."""
+    body = _body_without_cover(txt)
+    m = re.search(r"Item\s+9\.01|SIGNATURES?\b", body)
+    return body[: m.start()].strip() if m and m.start() > 0 else body.strip()
+
+
+def compose_8k_body(docs: dict[str, str], primary: str) -> str:
+    """8-K item text first, then exhibit 99.x (press releases, CFO commentary) in their filing order.
+    Legal exhibits (EX-1 underwriting agreements, EX-4 indentures, EX-10 contracts) are omitted: boilerplate.
+    Each document appears exactly once."""
+    parts = [_primary_items_only(docs[primary])]
+    for n, t in docs.items():
+        if n != primary and re.match(r"EX-99", t.strip()):
+            parts.append(_clean_exhibit(t))
+    return " ".join(p for p in parts if p)
+
+
 def build_edgar_evidence(cfg: dict, filings: pd.DataFrame) -> list[Evidence]:
     out = []
     e8 = filings[(filings["form"] == "8-K") & (filings["available_at"] >= "2025-04-01")]
@@ -69,13 +87,11 @@ def build_edgar_evidence(cfg: dict, filings: pd.DataFrame) -> list[Evidence]:
     for _, r in e8.iterrows():
         d = fetch_filing_text(cfg, r.accessionNumber, r.primaryDocument)
         docs = d["docs"]
-        names = [n for n in docs if n != r.primaryDocument]
         items = [i for i in str(r["items"]).split(",") if i]
         item_txt = "; ".join(f"{i} {ITEM_DESC.get(i, '')}".strip() for i in items)
-        body = " ".join(_clean_exhibit(docs[n]) for n in names) if names else _body_without_cover(docs[r.primaryDocument])
-        if "5.02" in items or "8.01" in items and not names:
-            body = _body_without_cover(docs[r.primaryDocument]) + " " + body
-        text = f"Form 8-K filed {r.available_at:%Y-%m-%d %H:%M} UTC. Items: {item_txt}. {body}"[:maxc]
+        text = f"Form 8-K filed {r.available_at:%Y-%m-%d %H:%M} UTC. Items: {item_txt}. " + \
+            compose_8k_body(docs, r.primaryDocument)
+        text = text[:maxc]
         out.append(Evidence(
             id=f"EDGAR-8K-{r.accessionNumber}", source="EDGAR-8K", available_at=r.available_at.to_pydatetime(),
             title=f"8-K ({', '.join(items)})", text=text, quality="exact", url=d["base_url"]))

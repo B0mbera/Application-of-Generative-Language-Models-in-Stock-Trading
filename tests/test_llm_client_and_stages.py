@@ -84,15 +84,31 @@ def test_pipeline_applies_veto_and_no_future_text_in_prompt(cfg, tmp_path):
 
 def test_masked_variant_leaks_no_identity(cfg, tmp_path):
     ts = decision_timestamp("2025-06-06")
-    doc = Evidence("EDGAR-8K-A", "EDGAR-8K", ts - timedelta(days=2), "NVIDIA 8-K", "NVIDIA Corporation (NVDA) reported.", "exact")
+    real_id = "EDGAR-8K-0001045810-25-000115"          # accession numbers embed the CIK
+    doc = Evidence(real_id, "EDGAR-8K", ts - timedelta(days=2), "NVIDIA 8-K",
+                   "NVIDIA Corporation (NVDA), CIK 0001045810, Santa Clara. Jensen Huang and Colette Kress said "
+                   "Blackwell and H20 demand grew; Huang added more.", "exact")
     ex = {"ticker": "XXXX", "summary": "s", "facts": []}
     tech = {**TECH, "ticker": "XXXX"}
-    dec = {**GOOD, "ticker": "XXXX", "evidence_ids": ["EDGAR-8K-A"], "confidence": 0.8}
+    dec = {**GOOD, "ticker": "XXXX", "evidence_ids": ["DOC-01"], "confidence": 0.8}
     c = Stub(cfg, tmp_path, [ex, tech, dec])
     out = run_llm_decision(c, cfg, DecisionContext("2025-06-06", ROW, [doc], []), "llm_masked")
     blob = json.dumps(c.calls).lower()
-    assert "nvidia" not in blob and "nvda" not in blob
-    assert out["ticker"] == "NVDA" and out["action"] == "BUY"
+    for w in ("nvidia", "nvda", "1045810", "huang", "kress", "santa clara", "blackwell", "h20"):
+        assert w not in blob, w
+    assert "doc-01" in blob
+    assert out["ticker"] == "NVDA" and out["action"] == "BUY" and out["evidence_ids"] == [real_id]
+
+
+def test_replay_of_retried_call_needs_no_endpoint(cfg, tmp_path):
+    """A call that needed a retry (invalid first answer) must also replay offline from the log."""
+    c = Stub(cfg, tmp_path, [{**GOOD, "ticker": "AMD"}, GOOD])
+    c.call_json("decision", "t", "2025-06-06", "s", "u", DECISION_SCHEMA, validator)
+    c2 = Stub(cfg, tmp_path, [])
+    def boom(payload): raise AssertionError("endpoint must not be called")
+    c2._post = boom
+    obj, errs = c2.call_json("decision", "t", "2025-06-06", "s", "u", DECISION_SCHEMA, validator)
+    assert obj["ticker"] == "NVDA" and errs == []
 
 
 def test_unreachable_endpoint_aborts_instead_of_fake_decision(cfg, tmp_path, monkeypatch):

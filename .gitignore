@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 data/gdelt_fetch.log
 report/*.pdf.tmp
+data/*.log
+outputs/*_run.log

@@ -1,7 +1,0 @@
-                  total_return max_drawdown n_decisions n_trades hit_rate_gross hit_rate_net  exposure  avg_size n_stopped mean_net_per_trade hit_rate_p_value       start         end
-technical_only        0.086763    -0.021977        22.0     11.0       0.818182     0.636364       0.5  0.337423       1.0           0.007705          0.06543         NaN         NaN
-llm_full              0.011135    -0.022047        22.0      8.0           0.75          0.5  0.363636  0.315694       2.0           0.001514         0.289062         NaN         NaN
-llm_masked            0.051423    -0.022047        22.0      8.0           0.75        0.625  0.363636  0.323043       1.0           0.006407         0.289062         NaN         NaN
-llm_no_text           0.075237    -0.021977        22.0      7.0       0.857143     0.857143  0.318182  0.347089       1.0           0.010539            0.125         NaN         NaN
-long_every_window     0.463602    -0.074987        22.0     22.0       0.681818     0.545455       1.0       1.0       0.0            0.01853         0.133801         NaN         NaN
-buy_and_hold           0.05138    -0.475297           1        1            1.0         None       1.0       1.0         0               None              NaN  2025-06-06  2026-11-25

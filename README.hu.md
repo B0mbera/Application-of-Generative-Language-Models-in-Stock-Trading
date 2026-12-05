@@ -19,10 +19,13 @@ ingest → validate → indikátorok → evidence (available_at kapu) → LLM: e
 | `config.yaml` | minden paraméter (ticker, naptár, LLM végpont, kockázat, költség) |
 | `src/pipeline/` | `ingest, validate, indicators, evidence, masking, llm_client, schemas, stages, risk, backtest, run, assets` |
 | `prompts/` | verziózott promptok (`extraction_v1`, `technical_v1`, `decision_v1`) |
-| `tests/` | 58 pytest teszt |
+| `tests/` | 64 pytest teszt |
 | `data/raw/` | cache-elt nyers bemenetek (Yahoo JSON, EDGAR submissions + 8-K szöveg, GDELT) → offline reprodukálható |
-| `outputs/` | `decision_dates.json` (előre rögzítve), `decisions_*.jsonl`, `llm_log.jsonl`, `results.json`, `trades.csv`, `summary.json`, `evidence_register.csv`, `prompt_pack.md`, `examples.json`, `validation_report.json`, `run1_datedesc/` (archivált első futás) |
+| `outputs/` | `decision_dates.json` (előre rögzítve), `decisions_*.jsonl`, `llm_log.jsonl`, `results.json`, `trades.csv`, `summary.json`, `evidence_register.csv`, `prompt_pack.md`, `examples.json`, `validation_report.json`, `decision_log.csv` (dátumozott döntésnapló kimenetekkel), `run1_datedesc/` + `run2_pre_audit/` (archivált korábbi futások, lásd DEVLOG) |
 | `report/` | az EN és HU riport Typst forrása és PDF-je, ábrák |
+| `notebooks/walkthrough.ipynb` | kétnyelvű (EN/HU) offline bemutató + ellenőrzési jegyzet, lefuttatva, kimenetekkel |
+| `VERIFICATION.md` / `VERIFICATION.hu.md` | független ellenőrzések (indikátorértékek, azonosság, időbélyegek, idézetek, indoklás-számok, offline visszajátszás) |
+| `SUBMISSION_CHECKLIST.md` | a feladatkiírás minden pontja és a teljesítés helye |
 | `DEVLOG.md` | fejlesztési promptok, korrekciók, hibák |
 
 ## Telepítés
@@ -34,7 +37,7 @@ export SEC_USER_AGENT="EgyetemiProjekt nev@egyetem.example"   # a SEC kapcsolati
 
 ## Reprodukálás
 ```bash
-python -m pytest -q                                    # 58 teszt, hálózat és LLM nélkül
+python -m pytest -q                                    # 64 teszt, hálózat és LLM nélkül
 PYTHONPATH=src python scripts/fetch_all.py             # (opcionális) nyers cache frissítése; a cache a repóban van
 PYTHONPATH=src python scripts/make_decision_dates.py   # (már commitolva) ugyanazt a listát állítja elő
 PYTHONPATH=src python scripts/check_indicators.py      # SMA50/RSI14 független újraszámolása
@@ -42,6 +45,8 @@ PYTHONPATH=src python -m pipeline.run validate
 PYTHONPATH=src python -m pipeline.run decide           # LLM végpont kell (config.yaml: llm.base_url / llm.model)
 PYTHONPATH=src python -m pipeline.run backtest
 PYTHONPATH=src python -m pipeline.assets               # ábrák, evidence register, prompt pack, példák
+PYTHONPATH=src python scripts/check_rationales.py llm_full   # quote + rationale-number check
+jupyter nbconvert --to notebook --execute --inplace notebooks/walkthrough.ipynb
 python report/build.py                                 # report_en.pdf és report_hu.pdf (pip `typst` csomag)
 ```
 **Qwen szerver nélkül:** minden LLM-hívás tartalomhash szerint cache-elt az `outputs/llm_log.jsonl`-ben; a `decide`

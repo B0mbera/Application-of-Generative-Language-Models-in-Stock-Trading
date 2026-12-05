@@ -99,6 +99,7 @@ def cmd_backtest(cfg: dict) -> dict:
     bh_win = []
     for d in dates:
         t = simulate_trade(px, d, "BUY", 0.0, cfg, size=1.0, use_stop=False)
+        t.update({"variant": "long_every_window", "veto": None, "confidence": None})
         bh_win.append(t)
     results["long_every_window"] = summarize(bh_win)
     all_trades["long_every_window"] = bh_win

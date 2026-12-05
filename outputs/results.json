@@ -13,30 +13,30 @@
   "hit_rate_p_value": 0.0654296875
  },
  "llm_full": {
-  "total_return": 0.011134781530240057,
-  "max_drawdown": -0.022046914803572792,
+  "total_return": -5.905747176959686e-05,
+  "max_drawdown": -0.021976750809538537,
   "n_decisions": 22,
-  "n_trades": 8,
-  "hit_rate_gross": 0.75,
+  "n_trades": 6,
+  "hit_rate_gross": 0.6666666666666666,
   "hit_rate_net": 0.5,
-  "exposure": 0.36363636363636365,
-  "avg_size": 0.31569431270660586,
+  "exposure": 0.2727272727272727,
+  "avg_size": 0.3414192959688302,
   "n_stopped": 2,
-  "mean_net_per_trade": 0.0015139622141768733,
-  "hit_rate_p_value": 0.2890625
+  "mean_net_per_trade": 0.00015399427817888058,
+  "hit_rate_p_value": 0.6875
  },
  "llm_masked": {
-  "total_return": 0.051422661562461114,
-  "max_drawdown": -0.022046914803572792,
+  "total_return": 0.028123669250580186,
+  "max_drawdown": -0.021976750809538537,
   "n_decisions": 22,
-  "n_trades": 8,
-  "hit_rate_gross": 0.75,
-  "hit_rate_net": 0.625,
-  "exposure": 0.36363636363636365,
-  "avg_size": 0.32304293301964215,
+  "n_trades": 7,
+  "hit_rate_gross": 0.5714285714285714,
+  "hit_rate_net": 0.5714285714285714,
+  "exposure": 0.3181818181818182,
+  "avg_size": 0.32501557740466513,
   "n_stopped": 1,
-  "mean_net_per_trade": 0.006407273784118028,
-  "hit_rate_p_value": 0.2890625
+  "mean_net_per_trade": 0.0041221740991603875,
+  "hit_rate_p_value": 1.0
  },
  "llm_no_text": {
   "total_return": 0.07523691744819128,

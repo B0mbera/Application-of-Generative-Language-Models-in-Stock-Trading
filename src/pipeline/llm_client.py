@@ -22,7 +22,8 @@ class LLMClient:
         if self.log_path.exists():
             for line in self.log_path.read_text(encoding="utf-8").splitlines():
                 r = json.loads(line)
-                if r.get("valid"):
+                # every answered call is replayable, valid or not (transport failures carry no answer)
+                if "response_content" in r:
                     self._cache[r["request_sha"]] = r
 
     # -- low level -----------------------------------------------------------------------------
@@ -49,6 +50,19 @@ class LLMClient:
         with open(self.log_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
+    @staticmethod
+    def _check(content: str, validator: Callable[[dict], list[str]]) -> tuple[dict | None, list[str]]:
+        try:
+            obj = json.loads(content)
+        except json.JSONDecodeError as ex:
+            return None, [f"json: {ex}"]
+        return obj, validator(obj)
+
+    @staticmethod
+    def _feedback(errors: list[str]) -> str:
+        return ("\n\nYour previous answer was rejected by the validator: " + "; ".join(errors[:5]) +
+                ". Fix these problems and answer again with valid JSON.")
+
     # -- public --------------------------------------------------------------------------------
     def call_json(self, stage: str, variant: str, decision_date: str, system: str, user: str, schema: dict,
                   validator: Callable[[dict], list[str]], prompt_version: str = "v1") -> tuple[dict | None, list[str]]:
@@ -59,8 +73,12 @@ class LLMClient:
         for attempt in range(self.c["max_retries"] + 1):
             payload = self._payload(system, user, schema, stage, feedback)
             sha = self._sha(payload)
-            if sha in self._cache:
-                return json.loads(self._cache[sha]["response_content"]), []
+            if sha in self._cache:          # replay: identical request -> identical (logged) answer
+                obj, errors = self._check(self._cache[sha]["response_content"], validator)
+                if not errors:
+                    return obj, []
+                feedback = self._feedback(errors)
+                continue
             t0 = time.time()
             try:
                 resp = self._post(payload)
@@ -77,11 +95,7 @@ class LLMClient:
                               "errors": errors, "request_sha": sha})
                 time.sleep(3)
                 continue
-            try:
-                obj = json.loads(content)
-                errors = validator(obj)
-            except json.JSONDecodeError as ex:
-                obj, errors = None, [f"json: {ex}"]
+            obj, errors = self._check(content, validator)
             rec = {
                 "ts": datetime.now(timezone.utc).isoformat(), "stage": stage, "variant": variant,
                 "decision_date": decision_date, "attempt": attempt, "prompt_version": prompt_version,

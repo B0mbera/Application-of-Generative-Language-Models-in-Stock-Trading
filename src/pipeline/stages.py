@@ -47,13 +47,19 @@ def snapshot_text(row: pd.Series, masked: bool) -> tuple[str, str]:
     return ind, px
 
 
-def render_documents(evs: list[Evidence], masked: bool) -> tuple[str, dict[str, str]]:
+def alias_ids(evs: list[Evidence], masked: bool) -> dict[str, str]:
+    """real id -> id shown to the model. Masked runs get opaque ids (EDGAR accession numbers embed the CIK)."""
+    return {e.id: (f"DOC-{i + 1:02d}" if masked else e.id) for i, e in enumerate(evs)}
+
+
+def render_documents(evs: list[Evidence], masked: bool, ids: dict[str, str] | None = None) -> tuple[str, dict[str, str]]:
+    ids = ids or {e.id: e.id for e in evs}
     parts, texts = [], {}
     for e in evs:
         txt = mask_text(e.text) if masked else e.text
         title = mask_text(e.title) if masked else e.title
-        texts[e.id] = txt
-        parts.append(f"[{e.id}] source={e.source}; available_at={e.available_at:%Y-%m-%d %H:%M} UTC; "
+        texts[ids[e.id]] = txt
+        parts.append(f"[{ids[e.id]}] source={e.source}; available_at={e.available_at:%Y-%m-%d %H:%M} UTC; "
                      f"timestamp_quality={e.quality}; title={title}\n{txt}")
     return "\n\n".join(parts) if parts else "(no documents available)", texts
 
@@ -81,7 +87,9 @@ def run_llm_decision(client: LLMClient, cfg: dict, ctx: DecisionContext, variant
     chosen = select_for_prompt(vis, cfg) if use_text else []
     ind_id, px_id = f"IND-{d}", f"PX-{d}"
     ind_txt, px_txt = snapshot_text(ctx.row, masked)
-    docs_txt, texts = render_documents(chosen, masked)
+    ids = alias_ids(chosen, masked)
+    back = {v: k for k, v in ids.items()}
+    docs_txt, texts = render_documents(chosen, masked, ids)
     newest_age = (ts - vis[0].available_at).total_seconds() / 86400 if vis else None
     trace = {"variant": variant, "n_visible": len(vis), "n_prompt_docs": len(chosen),
              "evidence_ids_in_prompt": [e.id for e in chosen]}
@@ -90,7 +98,7 @@ def run_llm_decision(client: LLMClient, cfg: dict, ctx: DecisionContext, variant
     facts: list[dict] = []
     if use_text:
         s, u = load_prompt(cfg, "extraction")
-        ex_id = chosen[0].id if chosen else "EDGAR-8K-0000000000-00-000000"
+        ex_id = ids[chosen[0].id] if chosen else "EDGAR-8K-0000000000-00-000000"
         sys_p = fill(s, company_label=company, ticker_label=t_ticker, decision_date=d)
         usr_p = fill(u, decision_date=d, example_id=ex_id, documents=docs_txt)
         ex, errs = client.call_json("extraction", variant, d, sys_p, usr_p, EXTRACTION_SCHEMA,
@@ -111,7 +119,7 @@ def run_llm_decision(client: LLMClient, cfg: dict, ctx: DecisionContext, variant
         return _finish(invalid_output_decision(cfg["ticker"], d, errs), ctx, trace, newest_age, cfg, use_text)
     trace["technical"] = tech
     # ---- stage 3: decision maker
-    allowed = {ind_id, px_id} | {e.id for e in chosen}
+    allowed = {ind_id, px_id} | set(ids.values())
     s, u = load_prompt(cfg, "decision")
     facts_txt = json.dumps(facts, ensure_ascii=False, indent=1) if use_text else \
         "NONE - text evidence deliberately withheld in this ablation; decide from technical/price data only."
@@ -124,6 +132,7 @@ def run_llm_decision(client: LLMClient, cfg: dict, ctx: DecisionContext, variant
         trace["failed_stage"] = "decision"
         return _finish(invalid_output_decision(cfg["ticker"], d, errs), ctx, trace, newest_age, cfg, use_text)
     dec["ticker"] = cfg["ticker"]           # map anonymised label back to the real ticker
+    dec["evidence_ids"] = [back.get(i, i) for i in dec["evidence_ids"]]   # ...and aliases back to real ids
     dec["veto_applied"] = None
     return _finish(dec, ctx, trace, newest_age, cfg, use_text)
 

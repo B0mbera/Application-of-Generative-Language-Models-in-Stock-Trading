@@ -69,3 +69,25 @@ Entries are chronological; "Check" = what I verified myself instead of trusting 
   written as `R7_invalid_output` — a *transport* failure recorded as a model failure. Deleted those files and log lines;
   **fix:** an unreachable endpoint now raises `ConnectionError` and aborts the run (test added). Lesson: distinguish
   infrastructure faults from model faults in the audit trail.
+
+## 7. Audit before submission → Run 3 (final)
+Systematic review of code, inputs and outputs (prompted: "check the whole process and the final product").
+Findings and fixes — prompts, model, parameters, calendar and risk rules unchanged:
+1. **Anonymisation leaked identity.** In 37 of 69 masked calls the evidence ids contained NVIDIA's CIK
+   (`EDGAR-8K-0001045810-…`); the CFO's name (9 calls), a bare "Huang" (4), the HQ city (15) and product names
+   (Blackwell 29, H20 9) survived. **Fix:** opaque aliases (`DOC-01`…) for every document in masked runs (mapped back to
+   real ids in the output), masking of CIK/SEC file numbers, executives, HQ address and flagship product names.
+   Tests extended (`test_masked_variant_leaks_no_identity`, `test_identifiers_and_products_masked`).
+2. **8-K text composition bug.** Operator-precedence error (`a or b and c`) duplicated the item text of 7 filings
+   without exhibits; for the June 2026 notes offering the item text was dropped and an underwriting agreement shown
+   instead. **Fix:** `compose_8k_body` = item text (no cover/signature) + exhibit 99.x only, each once. Tests added.
+3. **Offline reproducibility claim was false for retried calls.** Only valid answers were cached, so the 7 calls whose
+   first answer was rejected would hit the server on a re-run. **Fix:** every answered call is replayable; validator
+   re-applied on replay. Test `test_replay_of_retried_call_needs_no_endpoint`; the notebook replays all 22 decisions
+   with the network disabled.
+4. `trades.csv`: the 22 rows of the "long every window" baseline had no variant label. Fixed.
+5. `CLAUDE.md` still described the old fixed 21:00 UTC decision time. Fixed.
+- Run 2 artefacts archived in `outputs/run2_pre_audit/`; `llm_full` and `llm_masked` re-run (Run 3). `technical_only`
+  and `llm_no_text` are unaffected (no text input) and were not re-run.
+- Added for submission: `notebooks/walkthrough.ipynb` (bilingual, offline), `VERIFICATION.md`/`VERIFICATION.hu.md`,
+  `SUBMISSION_CHECKLIST.md`, `outputs/decision_log.csv`, `scripts/check_rationales.py`.

@@ -1,4 +1,6 @@
 // Shared data-driven pieces for the EN and HU reports. Numbers come straight from outputs/*.json.
+// >>> Fill in before submission / Leadás előtt töltsd ki: <<<
+#let author = "[Name — Neptun code / Név — Neptun-kód]"
 #let res = json("/outputs/results.json")
 #let sm = json("/outputs/summary.json")
 #let exs = json("/outputs/examples.json")
@@ -6,7 +8,10 @@
 #let val = json("/outputs/validation_report.json")
 
 #let pct(x, d: 1) = if x == none { "–" } else { str(calc.round(x * 100, digits: d)) + "%" }
-#let sgn(x, d: 1) = if x == none { "–" } else { (if x >= 0 { "+" } else { "" }) + str(calc.round(x * 100, digits: d)) + "%" }
+#let sgn(x, d: 1) = if x == none { "–" } else {
+  let v = calc.round(x * 100, digits: d)
+  if v == 0 { "±0.0%" } else { (if v > 0 { "+" } else { "" }) + str(v) + "%" }
+}
 #let short-id(i) = i.replace("EDGAR-8K-0001045810-", "8K-").replace("EDGAR-8K-", "8K-")
 
 #let order = ("buy_and_hold", "long_every_window", "technical_only", "llm_no_text", "llm_masked", "llm_full")
@@ -31,7 +36,8 @@
   )
 }
 
-#let examples-table(heads, kinds) = {
+#let examples-table(heads, kinds, net: "net") = {
+  set par(justify: false)
   let rows = ()
   for e in exs {
     rows.push([#e.date \ #text(size: 6.5pt)[#kinds.at(e.label, default: e.label)]])
@@ -39,7 +45,7 @@
     rows.push(text(size: 6.8pt)[#e.evidence_ids.map(short-id).join(", ")])
     let r = e.rationale
     rows.push(text(size: 6.8pt)[#if r.len() > 330 { r.slice(0, 330) + "…" } else { r }])
-    rows.push([#sgn(e.ret_5d_stock) \ #text(size: 6.5pt)[net #sgn(e.net_return, d: 2)]])
+    rows.push([#sgn(e.ret_5d_stock) \ #text(size: 6.5pt)[#net #sgn(e.net_return, d: 2)]])
   }
   table(
     columns: (1.9cm, 3.1cm, 2.6cm, 1fr, 1.6cm),

@@ -19,10 +19,13 @@ ingest → validate → indicators → evidence (available_at gate) → LLM: ana
 | `config.yaml` | every parameter (ticker, calendar, LLM endpoint, risk, costs) |
 | `src/pipeline/` | `ingest, validate, indicators, evidence, masking, llm_client, schemas, stages, risk, backtest, run, assets` |
 | `prompts/` | versioned prompts (`extraction_v1`, `technical_v1`, `decision_v1`) |
-| `tests/` | 58 pytest tests (indicators, point-in-time leakage, validation, schemas, risk/NO_TRADE, backtest, client) |
+| `tests/` | 64 pytest tests (indicators, point-in-time leakage, validation, schemas, risk/NO_TRADE, backtest, client) |
 | `data/raw/` | cached raw inputs (Yahoo chart JSON, EDGAR submissions + 8-K text, GDELT) → offline reproducible |
-| `outputs/` | `decision_dates.json` (pre-registered), `decisions_*.jsonl`, `llm_log.jsonl`, `results.json`, `trades.csv`, `summary.json`, `evidence_register.csv`, `prompt_pack.md`, `examples.json`, `validation_report.json` |
+| `outputs/` | `decision_dates.json` (pre-registered), `decisions_*.jsonl`, `llm_log.jsonl`, `results.json`, `trades.csv`, `summary.json`, `evidence_register.csv`, `prompt_pack.md`, `examples.json`, `validation_report.json`, `decision_log.csv` (dated decision log with outcomes), `run1_datedesc/` + `run2_pre_audit/` (archived earlier runs, see DEVLOG) |
 | `report/` | Typst sources of the EN and HU reports, figures |
+| `notebooks/walkthrough.ipynb` | bilingual (EN/HU) offline walkthrough + verification notes, executed with outputs |
+| `VERIFICATION.md` / `VERIFICATION.hu.md` | independent checks (indicator values, identity, timestamps, quotes, rationale numbers, offline replay) |
+| `SUBMISSION_CHECKLIST.md` | every assignment requirement mapped to where it is met |
 | `DEVLOG.md` | development prompts, corrections, failures |
 
 ## Setup
@@ -34,7 +37,7 @@ export SEC_USER_AGENT="YourUniversityProject your.name@university.example"   # S
 
 ## Reproduce
 ```bash
-python -m pytest -q                                    # 58 tests, no network, no LLM needed
+python -m pytest -q                                    # 64 tests, no network, no LLM needed
 PYTHONPATH=src python scripts/fetch_all.py             # (optional) refresh the raw cache; cache is already committed
 PYTHONPATH=src python scripts/make_decision_dates.py   # (already committed, regenerates the same list)
 PYTHONPATH=src python scripts/check_indicators.py      # independent SMA50/RSI14 re-computation
@@ -42,6 +45,8 @@ PYTHONPATH=src python -m pipeline.run validate
 PYTHONPATH=src python -m pipeline.run decide           # needs the LLM endpoint in config.yaml (llm.base_url / llm.model)
 PYTHONPATH=src python -m pipeline.run backtest
 PYTHONPATH=src python -m pipeline.assets               # figures, evidence register, prompt pack, examples
+PYTHONPATH=src python scripts/check_rationales.py llm_full   # quote + rationale-number check
+jupyter nbconvert --to notebook --execute --inplace notebooks/walkthrough.ipynb
 python report/build.py                                 # compiles report_en.pdf and report_hu.pdf (pip package `typst`)
 ```
 **Reproducing without the Qwen server:** every LLM call is cached by content hash in `outputs/llm_log.jsonl`;

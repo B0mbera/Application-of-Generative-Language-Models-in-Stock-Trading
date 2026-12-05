@@ -21,8 +21,8 @@ methodological honesty is. Negative results are reported as they are.
 | ingest.py | Yahoo chart API prices (raw + adjusted + split/dividend events), SEC EDGAR submissions + 8-K documents (acceptanceDateTime → available_at), GDELT headlines (seendate → available_at). Raw JSON cached under data/raw |
 | validate.py | price sanity (duplicates, gaps, OHLC bounds, split continuity, adj/raw reconciliation), ticker/CIK identity, timestamp checks |
 | indicators.py | RSI(14, Wilder), SMA50/SMA200, ATR(14, Wilder). Uses data up to and including day t only |
-| evidence.py | `Evidence` records (id, source, available_at, text, quality flag) and `visible_evidence(decision_ts)`; the ONLY gate to LLM input |
-| masking.py | anonymisation (“Company X”) for the look-ahead ablation |
+| evidence.py | `Evidence` records (id, source, available_at, text, quality flag) and `visible_evidence(decision_ts)`; the ONLY gate to LLM input. 8-K text = item text (no cover/signature) + exhibit 99.x, each once |
+| masking.py | anonymisation for the look-ahead ablation: company, ticker, CIK, executives, HQ address, flagship product names; masked runs also get opaque evidence ids (DOC-01…) |
 | llm_client.py | OpenAI-compatible client (base_url+model from config), JSON-schema constrained decoding, retry, JSONL log of every call, content-hash cache |
 | schemas.py | JSON schemas + semantic validator (ticker, evidence ids ⊆ provided, enums, ranges) |
 | stages.py | the three LLM stages and orchestration per decision date and variant |
@@ -32,7 +32,7 @@ methodological honesty is. Negative results are reported as they are.
 
 ## Point-in-time rule (hard)
 No datum with `available_at > decision_ts` may reach any prompt, indicator or rule. Decision time = close of the
-decision day (21:00 UTC). Prices of day t are available at close of t. An earnings 8-K filed after the close on day t
+decision day: 16:00 America/New_York, DST-aware (20:00 UTC in summer, 21:00 UTC in winter). Prices of day t are available at close of t. An earnings 8-K filed after the close on day t
 is NOT visible on day t. News whose publication time cannot be proven is flagged `availability=approximate`
 (GDELT seendate = first crawl time, an upper bound on the true publication time → safe direction).
 Enforced in `evidence.visible_evidence`, covered by tests that inject future documents.

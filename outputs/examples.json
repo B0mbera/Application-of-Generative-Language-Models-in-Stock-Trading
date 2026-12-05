@@ -11,15 +11,14 @@
    "EDGAR-8K-0001045810-25-000207",
    "IND-2025-08-28",
    "PX-2025-08-28",
-   "GDELT-852154AD",
    "GDELT-76085C87"
   ],
-  "rationale": "The Q2 FY2026 print and, more importantly, the Q3 guide are decisively positive: $46.7B revenue (+56% y/y) with Q3 guidance of $54.0B ±2% — roughly +16% sequentially — and that guide explicitly assumes zero H20 shipments to China, so it embeds no recovery in the most restricted piece of the business (EDGAR-8K-0001045810-25-000207). Demand quality is corroborated by Blackwell Data Center revenue +17% sequentially and management's statement that Blackwell Ultra is ramping at full speed with 'extraordinary demand,' while the Board added $60.0B to the buyback authorization, a concrete support bid into the 5-day window. The tape confirms rather than contradicts the news: after an initial >2% pre-market dip (GDELT-852154AD), the stock sold to 176.41 and closed at 180.17, essentially flat to the open — classic post-earnings digestion rather than distribution. Technically the setup is constructive with a clean bullish stack (close 6.0% above SMA50 of 169.95, SMA50 > SMA200) and RSI14 at 57.6 leaving momentum headroom rather than being overbought (IND-2025-08-28). Expected 5-day drift of roughly 2-4% comfortably clears the ~0.20% round-trip cost, so a modest-sized long is justified, though not with high conviction given the stock is already extended and the news is fully public.",
+  "rationale": "The Q2 FY26 print and Q3 guide are the decisive inputs: revenue of $46.7B (+56% y/y) with Q3 guidance of $54.0B +/-2% and gross margins held near 73% (EDGAR-8K-0001045810-25-000207) removes the main downside catalyst that had been weighing on the tape, and the incremental $60.0B repurchase authorization adds a mechanical bid into the next week. Blackwell Data Center revenue +17% sequentially with Blackwell Ultra 'ramping at full speed' supports the view that the growth algorithm is intact rather than peaking. The technical read confirms an established uptrend — close 180.17 is 6.0% above the SMA50 (169.95) and 30% above the SMA200 with a clean bullish stack and RSI14 at 57.6, i.e. momentum headroom rather than exhaustion (IND-2025-08-28). Post-earnings drift plus a bullish trend structure gives an expected 5-day move of roughly +2% to +4%, comfortably above the 0.20% round-trip cost. The negatives (zero H20 revenue to China, 39% concentration in two customers, GDELT-76085C87) are already embedded in the guide and are second-order over a 5-day window, so they cap confidence rather than flip the call.",
   "risks": [
-   "Customer concentration: the top two unnamed customers were 39% of Q2 revenue (GDELT-76085C87), so a single hyperscaler capex pause or order push-out could reverse the move quickly.",
-   "Gross margin compression (72.4% GAAP, down 2.7pp y/y) plus a zero-H20 China assumption means any guidance miss or export-control escalation is an immediate negative catalyst.",
-   "The stock is 6.0% above its SMA50 and 30% above its SMA200; a failed post-earnings rally that loses 176.41 (day low) would likely mean-revert toward the SMA50 near 169.95, a ~5-6% drawdown that invalidates the long.",
-   "Expectations are already elevated after a +3.0% 5-day run into the print; 'sell the news' profit-taking or a broad AI-complex de-rating could dominate fundamentals over a 5-day horizon."
+   "The $54.0B Q3 guide may be only in line with consensus; a 'good but not enough' reaction can already be fully priced into the +3.0% 5-day move, leaving no drift edge.",
+   "Zero H20 shipments to China and an outlook that assumes none means any adverse export-control headline is an immediate negative catalyst.",
+   "Customer concentration (top two customers = 39% of Q2 revenue) makes the stock vulnerable to a single hyperscaler capex or order-timing headline.",
+   "Invalidation: a close below the SMA50 near 169.95 (-5.7%) or a break of the 176.41 session low would negate the bullish stack and argue for exiting the long."
   ],
   "net_return": -0.0219767508095385,
   "ret_5d_stock": -0.0729865906095732,
@@ -43,7 +42,7 @@
     "EDGAR-8K-0001045810-25-000207",
     "EDGAR-8K-0001045810-25-000197"
    ],
-   "extraction_summary": "The evidence is dominated by NVIDIA's Form 8-K earnings release filed 2025-08-27 20:22 UTC (the newest document, roughly one day before the decision date), which reported record Q2 FY2026 revenue of $46.7 billion, a $54.0 billion Q3 revenue outlook that assumes no H20 shipments to China, and a new $60.0 billion addition to the buyback authorization. Same-day GDELT headlines add color — a 39% revenue concentration in two unnamed customers and a post-earnings share-price dip — but these are unconfirmed by filings and carry low weight.",
+   "extraction_summary": "The evidence is dominated by NVIDIA's Form 8-K filed 2025-08-27 20:22 UTC reporting Q2 FY2026 revenue of $46.7 billion (up 56% year over year), non-GAAP EPS of $1.05, a Q3 revenue guide of $54.0 billion that assumes no H20 shipments to China, and a new $60.0 billion buyback authorization. Same-day GDELT headlines (newest 2025-08-28 19:30 UTC) add color on customer concentration, China policy discussions and a modest post-earnings share-price slip, but they are unconfirmed by filings and therefore carry low weight.",
    "technical": {
     "ticker": "NVDA",
     "trend": "uptrend",
@@ -61,60 +60,63 @@
  },
  {
   "label": "first regular-date trade",
-  "date": "2025-06-06",
+  "date": "2025-10-24",
   "kind": "regular",
   "action": "BUY",
   "original_action": null,
-  "confidence": 0.56,
+  "confidence": 0.6,
   "veto": null,
   "evidence_ids": [
-   "EDGAR-8K-0001045810-25-000115",
-   "GDELT-C7692BAE",
-   "IND-2025-06-06",
-   "PX-2025-06-06"
+   "IND-2025-10-24",
+   "PX-2025-10-24",
+   "GDELT-B2FD1CC3",
+   "GDELT-2B251A4E",
+   "GDELT-1F7B51CB",
+   "GDELT-6164B048",
+   "GDELT-86C67F8B",
+   "GDELT-FF996F0E"
   ],
-  "rationale": "The fundamental picture from the Q1 FY26 8-K remains constructive: revenue of $44.1B (+69% y/y) with Data Center at $39.1B (+73% y/y), Blackwell NVL72 in full-scale production, and guidance for gross margin to step up to ~72% with a stated goal of mid-70s later this year (EDGAR-8K-0001045810-25-000115). The H20 export-control charge and the ~$8.0B revenue hole in guidance are real negatives, but they were disclosed on the earnings release and the market has already absorbed them — the stock is +20.7% over 20 days and +4.9% over the last 5 sessions (PX-2025-06-06), so the news is largely digested rather than an imminent catalyst. The technical read is bullish for the next five sessions (uptrend, close 19.7% above SMA50, RSI14 67.3, normal ATR of 3.29%), and sell-side tone is still additive with NVIDIA placed on a top buy list (GDELT-C7692BAE). With ATR implying a 5-day dispersion of roughly 5-7%, a modest trend-continuation drift of ~1.5-2.5% is a plausible central case, which clears the 0.20% round-trip cost — but only modestly, so conviction is kept just above coin-flip. I am not more bullish because the ~20% extension above the 50-day average and RSI pressing 70 make a sharp mean-reversion pullback a live risk.",
+  "rationale": "The technical structure is the decisive input: close of 186.26 sits above a rising SMA50 (179.59) and SMA200 (146.58) in a clean bullish stack, with RSI14 at 55.8 leaving room to run and ATR14 at 2.90% meaning a normal adverse day only tests the SMA50 rather than breaking trend (IND-2025-10-24). News flow is skewed modestly positive on the demand side — NVIDIA chips powering xAI's Colossus 2 (GDELT-B2FD1CC3), an Uber partnership (GDELT-2B251A4E), and a Saronic defense collaboration (GDELT-1F7B51CB) — a steady drip of incremental customer wins rather than a single catalyst. Sell-side support is intact, with Morgan Stanley explicitly maintaining a positive view despite the AMD-OpenAI deal (GDELT-6164B048), which removes the main bearish narrative that had been circulating. The offsetting items are all low-magnitude and slow-moving: the ~$100B OpenAI commitment framed as a big bet with power/risk concerns (GDELT-86C67F8B) and a generic AI-bubble commentary piece (GDELT-FF996F0E). With price only +1.7% over 5 days and +4.5% over 20 days, the stock is not stretched, so a continuation drift of roughly 1.5-3% over the next 5 sessions is a reasonable expectation and clears the 0.20% round-trip cost — but the edge is modest, so conviction is capped.",
   "risks": [
-   "Mean reversion: price is ~19.7% above the SMA50 with RSI14 at 67.3; a 3-5% pullback is well within one ATR-scaled 5-day range and would swamp the expected drift.",
-   "China/export-control headlines (H20 licensing, further restrictions) could re-price the ~$8.0B guidance hole in a single session.",
-   "No fresh catalyst inside the 5-day window — the earnings 8-K is ~6 sessions old, so this is a momentum/trend bet, not an event bet.",
-   "Invalidation: a close below the SMA50 zone (~118-125) or a break of the 141.51 session low on volume would negate the bullish technical bias and argue for exiting or flipping to HOLD."
+   "All news items are low-magnitude headlines; there is no hard catalyst inside the 5-day window, so the call rests mainly on trend continuation.",
+   "AI-bubble / concentration concerns around the ~$100B OpenAI commitment (GDELT-86C67F8B, GDELT-FF996F0E) could trigger a sentiment-driven de-rating in a high-multiple name.",
+   "High beta to broad AI/semiconductor sentiment — a market-wide risk-off move or a negative read-through from AMD-OpenAI would invalidate the trend thesis quickly.",
+   "Invalidation level: a close below the SMA50 near 179.6 (roughly a 1-ATR adverse move) would break the bullish stack and argue for exiting or flipping to neutral."
   ],
-  "net_return": -7.174061975757702e-05,
-  "ret_5d_stock": 0.0017640417573145,
-  "size": 0.3040394730063572,
+  "net_return": 0.0293265300208871,
+  "ret_5d_stock": 0.0871363226939883,
+  "size": 0.3444655476405489,
   "stopped": false,
   "trace": {
    "variant": "llm_full",
-   "n_visible": 158,
-   "n_prompt_docs": 11,
+   "n_visible": 150,
+   "n_prompt_docs": 10,
    "evidence_ids_in_prompt": [
-    "GDELT-9C300D5D",
-    "GDELT-26600B5D",
-    "GDELT-4BCB9D34",
-    "GDELT-C7692BAE",
-    "GDELT-C51CEB9A",
-    "GDELT-3AF667BB",
-    "GDELT-B10A343A",
-    "GDELT-E59D1574",
-    "GDELT-5BD39EB1",
-    "GDELT-D28596EA",
-    "EDGAR-8K-0001045810-25-000115"
+    "GDELT-4A561D1E",
+    "GDELT-B2FD1CC3",
+    "GDELT-076080BC",
+    "GDELT-2B251A4E",
+    "GDELT-1E9F0D37",
+    "GDELT-6164B048",
+    "GDELT-0CF163F9",
+    "GDELT-FF996F0E",
+    "GDELT-1F7B51CB",
+    "GDELT-86C67F8B"
    ],
-   "extraction_summary": "The evidence is dominated by NVIDIA's May 28, 2025 Form 8-K, which pairs very strong Q1 FY2026 results (revenue of $44.1 billion, up 69% year over year, Data Center $39.1 billion) with a $4.5 billion H20 export-control charge and Q2 guidance that embeds an approximately $8.0 billion loss of H20 revenue. The newest documents are GDELT headlines timestamped 2025-06-06 18:30 UTC (same day as the decision date), but they are commentary and analyst-sentiment items with no filing confirmation, so they carry low weight.",
+   "extraction_summary": "The evidence set consists entirely of same-day and prior-day news headlines (newest: 2025-10-24 19:30 UTC, after the decision-date close) with no filings, transcripts, or primary data, so nothing here is verifiable beyond the headline text itself. Thematically the coverage is mildly positive on demand — xAI's Colossus 2 using NVIDIA chips, an Uber partnership, and a Saronic defense collaboration — offset by commentary on AI-bubble risk and the AMD-OpenAI arrangement, but all items warrant low magnitude given the absence of confirming filings.",
    "technical": {
     "ticker": "NVDA",
     "trend": "uptrend",
     "momentum": "neutral",
     "volatility": "normal",
     "technical_bias": "bullish",
-    "notes": "Close of 141.72 sits 19.7% above the SMA50 (118.40) and 11.4% above the SMA200 (127.22), confirming an established uptrend, although the SMA50 still trades 6.9% below the SMA200, indicating the advance is a recent recovery rather than a fully matured long-term uptrend. RSI14 at 67.3 is neutral but pressing against the 70 overbought line, and ATR14 of 4.66 (3.29% of close) is normal volatility, so the bias is bullish for the next 5 sessions with elevated risk of a sharp mean-reversion pullback given the ~20% extension above the 50-day average.",
+    "notes": "Close of 186.26 sits above both the SMA50 (179.59, +3.71%) and the SMA200 (146.58, +27.07%), with the SMA50 itself 22.5% above the SMA200, a clean bullish stack that argues for continuation over the next 5 trading days. RSI14 at 55.8 is neutral — neither overbought nor oversold — leaving room to run, while ATR14 of 5.41 (2.90% of close) is normal volatility, so a 1-ATR adverse move (~180.85) would only test the SMA50 rather than break the trend.",
     "evidence_ids": [
-     "IND-2025-06-06"
+     "IND-2025-10-24"
     ]
    },
-   "newest_evidence_age_days": 0.06,
-   "days_to_next_earnings": 82
+   "newest_evidence_age_days": 0.02,
+   "days_to_next_earnings": 26
   }
  },
  {

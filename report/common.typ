@@ -1,6 +1,9 @@
 // Shared data-driven pieces for the EN and HU reports. Numbers come straight from outputs/*.json.
 // >>> Fill in before submission / Leadás előtt töltsd ki: <<<
-#let author = "[Name — Neptun code / Név — Neptun-kód]"
+#let author-en = "Bence Bombera (Neptun code: PL5SYE)"
+#let author-hu = "Bombera Bence (Neptun-kód: PL5SYE)"
+#let repo-url = "https://github.com/B0mbera/Application-of-Generative-Language-Models-in-Stock-Trading"
+#let repo-link = link(repo-url, raw(repo-url.replace("https://", "")))
 #let res = json("/outputs/results.json")
 #let sm = json("/outputs/summary.json")
 #let exs = json("/outputs/examples.json")

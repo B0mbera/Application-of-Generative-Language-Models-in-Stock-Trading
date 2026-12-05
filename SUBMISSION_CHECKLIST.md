@@ -39,16 +39,15 @@ A feladatkiírás minden pontja mellett ott van, hol teljesül.
 | Reproducible tests incl. missing data, stale sources, NO_TRADE | `tests/` (pytest, offline) | ✅ |
 | Chronological out-of-sample / walk-forward, baseline, transaction costs | `backtest.py`; buy-and-hold + technical-only baselines; ablation variants | ✅ |
 | Dependencies, configuration, provenance, limitations documented | `requirements.txt`, `config.yaml`, `README.md`, evidence register | ✅ |
-| **Submit:** Git repository with source code, README, dependencies, example configuration, tests | this repository | ✅ |
+| **Submit:** Git repository with source code, README, dependencies, example configuration, tests | this repository (https://github.com/B0mbera/Application-of-Generative-Language-Models-in-Stock-Trading) | ✅ |
 | **Submit:** reproduction instructions and sample data / fixtures | `README.md` / `README.hu.md`; `data/raw/` cache; `notebooks/walkthrough.ipynb` | ✅ |
 | Notebook may be included | `notebooks/walkthrough.ipynb` (bilingual walkthrough + verification notes) | ✅ |
 
-## Before you submit / Leadás előtt (to do by the student / a hallgató teendője)
-1. Put your name / Neptun code in `report/common.typ` (`author`) and rebuild: `python report/build.py`.
-   *Írd be a neved / Neptun-kódod a `report/common.typ` `author` mezőjébe, majd fordítsd újra.*
-2. Set your own git identity and amend the author of the commits if required by the course
-   (`git config user.name/user.email`). *Állítsd be a saját git-identitásodat.*
-3. Check the submission channel / deadline announced by the instructor; submit the PDF **and** the repository
-   (Git URL or zip of the repository). *Az oktató által megadott csatornán add le a PDF-et és a repót.*
-4. Optional: replace the Tailscale IP in `config.yaml` with a placeholder if you do not want it in the repository
-   (it is not a secret; the LLM log also records it). *Opcionális: a Tailscale IP cseréje helyőrzőre.*
+## Submission / Leadás
+| Item | Status |
+|---|---|
+| Author in both PDFs and READMEs: Bence Bombera / Bombera Bence, Neptun PL5SYE | ✅ |
+| Repository published: https://github.com/B0mbera/Application-of-Generative-Language-Models-in-Stock-Trading | ✅ |
+| Commit identity: GitHub no-reply address (no personal e-mail in the history) | ✅ |
+| No secrets: SEC contact via env var `SEC_USER_AGENT`; the LLM endpoint is a private Tailscale (100.x) address, not reachable from the internet, no key | ✅ |
+| Submit the PDF (`report/report_en.pdf`) **and** the repository link via the instructor's channel / *a PDF és a repó linkje az oktató által megadott csatornán* | to do / teendő |

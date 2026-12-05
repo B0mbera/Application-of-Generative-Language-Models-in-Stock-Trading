@@ -11,8 +11,8 @@
 
 #align(center)[
   #text(size: 14pt, weight: "bold")[Időpont-helyes (point-in-time), LLM-támogatott kereskedési elemző pipeline az NVIDIA (NVDA) részvényre] \
-  #text(size: 8.5pt)[Generatív nyelvi modellek a részvénykereskedésben · Féléves projekt · C útvonal (programozás) · Kód: Git repository `nvda-llm-pipeline`] \
-  #text(size: 8.5pt)[Szerző: #author]
+  #text(size: 8.5pt)[Generatív nyelvi modellek a részvénykereskedésben · Féléves projekt · C útvonal (programozás) · Óbudai Egyetem] \
+  #text(size: 8.5pt)[Szerző: #author-hu · Kód: #repo-link]
 ]
 
 = Cél, eszköz és kutatási kérdés

@@ -1,6 +1,6 @@
 # DEVLOG — development prompts, corrections and observed failures
 
-Coding agent: Claude Code (Sonnet). Pipeline LLM: local Qwen via llama.cpp (not the coding agent).
+Coding agent: Claude Code (Sonnet; Opus for the pre-submission audit in §7). Pipeline LLM: local Qwen via llama.cpp (not the coding agent).
 Entries are chronological; "Check" = what I verified myself instead of trusting generated code.
 
 ## 1. Planning

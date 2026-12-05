@@ -1,7 +1,8 @@
 # NVDA — LLM-assisted, point-in-time-safe trading-analysis pipeline
 
 Course project (Óbuda University, *Generative Language Models in Stock Trading*), **Pathway C – programming**.
-Magyar változat: [README.hu.md](README.hu.md). Full write-up: `report/report_en.pdf` (3–5 pages).
+Author: **Bence Bombera** (Neptun code: PL5SYE) · Repository: https://github.com/B0mbera/Application-of-Generative-Language-Models-in-Stock-Trading
+Magyar változat: [README.hu.md](README.hu.md). Full write-up: [`report/report_en.pdf`](report/report_en.pdf) (3 pages; Hungarian: [`report/report_hu.pdf`](report/report_hu.pdf)).
 
 The system produces BUY / SELL / HOLD / NO_TRADE recommendations for NVIDIA (NVDA) on pre-registered historical dates,
 using only information available at each decision time, and evaluates them walk-forward against baselines.
@@ -62,6 +63,12 @@ decoding. Reasoning tokens are logged but never used. All calls: `outputs/llm_lo
 * Filings: SEC EDGAR submissions API; `acceptanceDateTime` → `available_at` (exact). 8-K text incl. exhibit 99.
 * News: GDELT DOC 2.0 headlines; `seendate` (first crawl) → `available_at`, flagged `approximate`.
 
+**Redistribution of the cached data.** SEC EDGAR filings are public U.S. government records and GDELT is an open
+dataset (attribution: The GDELT Project). Yahoo Finance prices are subject to Yahoo's terms of use; the small cached
+file `data/raw/yahoo_NVDA.json` is included solely so that this course project can be reproduced offline. It can be
+deleted and re-downloaded with `scripts/fetch_all.py`.
+
 ## Known limitations (see report)
-Single stock, ~22 decisions → no statistical power; the model's knowledge cutoff is self-reported; anonymisation cannot
-remove product names; headlines' true publication time is not provable; second price source unavailable (Stooq blocked).
+Single stock, 22 decisions → no statistical power; the model's knowledge cutoff is self-reported and the weight hash
+was not recorded; anonymisation cannot hide reported figures or the fiscal calendar; headlines' true publication time
+is not provable; second price source unavailable (Stooq blocked); the earnings calendar for R3 is derived from the 8-Ks.

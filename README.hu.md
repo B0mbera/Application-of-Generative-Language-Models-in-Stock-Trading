@@ -1,7 +1,8 @@
 # NVDA — LLM-támogatott, időpont-helyes (point-in-time) kereskedési elemző pipeline
 
 Féléves projekt (Óbudai Egyetem, *Generatív nyelvi modellek a részvénykereskedésben*), **C útvonal – programozás**.
-English version: [README.md](README.md). Teljes beszámoló: `report/report_hu.pdf` (magyar) és `report/report_en.pdf` (angol, kötelező).
+Szerző: **Bombera Bence** (Neptun-kód: PL5SYE) · Repository: https://github.com/B0mbera/Application-of-Generative-Language-Models-in-Stock-Trading
+English version: [README.md](README.md). Teljes beszámoló: [`report/report_hu.pdf`](report/report_hu.pdf) (magyar) és [`report/report_en.pdf`](report/report_en.pdf) (angol, kötelező), 3-3 oldal.
 
 A rendszer BUY / SELL / HOLD / NO_TRADE ajánlásokat készít az NVIDIA (NVDA) részvényre előre rögzített múltbeli
 dátumokon, kizárólag a döntéskor ismert információ felhasználásával, és walk-forward módszerrel hasonlítja össze
@@ -19,7 +20,7 @@ ingest → validate → indikátorok → evidence (available_at kapu) → LLM: e
 | `config.yaml` | minden paraméter (ticker, naptár, LLM végpont, kockázat, költség) |
 | `src/pipeline/` | `ingest, validate, indicators, evidence, masking, llm_client, schemas, stages, risk, backtest, run, assets` |
 | `prompts/` | verziózott promptok (`extraction_v1`, `technical_v1`, `decision_v1`) |
-| `tests/` | 64 pytest teszt |
+| `tests/` | 64 pytest teszt (indikátorok, point-in-time szivárgás, validáció, sémák, risk/NO_TRADE, backtest, kliens) |
 | `data/raw/` | cache-elt nyers bemenetek (Yahoo JSON, EDGAR submissions + 8-K szöveg, GDELT) → offline reprodukálható |
 | `outputs/` | `decision_dates.json` (előre rögzítve), `decisions_*.jsonl`, `llm_log.jsonl`, `results.json`, `trades.csv`, `summary.json`, `evidence_register.csv`, `prompt_pack.md`, `examples.json`, `validation_report.json`, `decision_log.csv` (dátumozott döntésnapló kimenetekkel), `run1_datedesc/` + `run2_pre_audit/` (archivált korábbi futások, lásd DEVLOG) |
 | `report/` | az EN és HU riport Typst forrása és PDF-je, ábrák |
@@ -45,7 +46,7 @@ PYTHONPATH=src python -m pipeline.run validate
 PYTHONPATH=src python -m pipeline.run decide           # LLM végpont kell (config.yaml: llm.base_url / llm.model)
 PYTHONPATH=src python -m pipeline.run backtest
 PYTHONPATH=src python -m pipeline.assets               # ábrák, evidence register, prompt pack, példák
-PYTHONPATH=src python scripts/check_rationales.py llm_full   # quote + rationale-number check
+PYTHONPATH=src python scripts/check_rationales.py llm_full   # idézetek és az indoklások számainak ellenőrzése
 jupyter nbconvert --to notebook --execute --inplace notebooks/walkthrough.ipynb
 python report/build.py                                 # report_en.pdf és report_hu.pdf (pip `typst` csomag)
 ```
@@ -62,6 +63,12 @@ dekódolás. A reasoning tokeneket naplózzuk, de nem használjuk. Minden hívá
 * Bejelentések: SEC EDGAR submissions API; `acceptanceDateTime` → `available_at` (pontos). 8-K szöveg a 99-es exhibittel.
 * Hírek: GDELT DOC 2.0 címek; `seendate` (első crawl) → `available_at`, `approximate` jelöléssel.
 
+**A cache-elt adatok terjesztése.** A SEC EDGAR bejelentések nyilvános amerikai kormányzati dokumentumok, a GDELT nyílt
+adatbázis (forrás: The GDELT Project). A Yahoo Finance árakra a Yahoo felhasználási feltételei vonatkoznak; a kis
+`data/raw/yahoo_NVDA.json` cache-fájl kizárólag a kurzusprojekt offline reprodukálhatósága miatt van a repóban, törölhető
+és a `scripts/fetch_all.py`-jal újra letölthető.
+
 ## Ismert korlátok (lásd riport)
-Egy részvény, 22 döntés → nincs statisztikai erő; a modell cutoffja önbevallott; az anonimizálás nem távolítja el a
-terméknevet; a hírek valódi megjelenési ideje nem bizonyítható; második árforrás nem volt elérhető (a Stooq blokkolt).
+Egy részvény, 22 döntés → nincs statisztikai erő; a modell cutoffja önbevallott, a súlyfájl hash-e nincs rögzítve; az
+anonimizálás nem rejti el a közölt számokat és a pénzügyi naptárt; a hírek valódi megjelenési ideje nem bizonyítható;
+második árforrás nem volt elérhető (a Stooq blokkolt); az R3 earnings-naptárja a 8-K-kból származik.

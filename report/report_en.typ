@@ -9,8 +9,8 @@
 
 #align(center)[
   #text(size: 14pt, weight: "bold")[A point-in-time-safe, LLM-assisted trading-analysis pipeline for NVIDIA (NVDA)] \
-  #text(size: 8.5pt)[Generative Language Models in Stock Trading · Final project · Pathway C (programming) · Code: Git repository `nvda-llm-pipeline`] \
-  #text(size: 8.5pt)[Author: #author]
+  #text(size: 8.5pt)[Generative Language Models in Stock Trading · Final project · Pathway C (programming) · Óbuda University] \
+  #text(size: 8.5pt)[Author: #author-en · Code: #repo-link]
 ]
 
 = Objective, asset and design question

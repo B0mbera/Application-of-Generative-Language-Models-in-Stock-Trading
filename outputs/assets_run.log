@@ -1,0 +1,149 @@
+{
+ "results": {
+  "technical_only": {
+   "total_return": 0.08676295839378878,
+   "max_drawdown": -0.021976750809538537,
+   "n_decisions": 22,
+   "n_trades": 11,
+   "hit_rate_gross": 0.8181818181818182,
+   "hit_rate_net": 0.6363636363636364,
+   "exposure": 0.5,
+   "avg_size": 0.33742330204016235,
+   "n_stopped": 1,
+   "mean_net_per_trade": 0.0077051651152227054,
+   "hit_rate_p_value": 0.0654296875
+  },
+  "llm_full": {
+   "total_return": 0.011134781530240057,
+   "max_drawdown": -0.022046914803572792,
+   "n_decisions": 22,
+   "n_trades": 8,
+   "hit_rate_gross": 0.75,
+   "hit_rate_net": 0.5,
+   "exposure": 0.36363636363636365,
+   "avg_size": 0.31569431270660586,
+   "n_stopped": 2,
+   "mean_net_per_trade": 0.0015139622141768733,
+   "hit_rate_p_value": 0.2890625
+  },
+  "llm_masked": {
+   "total_return": 0.051422661562461114,
+   "max_drawdown": -0.022046914803572792,
+   "n_decisions": 22,
+   "n_trades": 8,
+   "hit_rate_gross": 0.75,
+   "hit_rate_net": 0.625,
+   "exposure": 0.36363636363636365,
+   "avg_size": 0.32304293301964215,
+   "n_stopped": 1,
+   "mean_net_per_trade": 0.006407273784118028,
+   "hit_rate_p_value": 0.2890625
+  },
+  "llm_no_text": {
+   "total_return": 0.07523691744819128,
+   "max_drawdown": -0.021976750809538537,
+   "n_decisions": 22,
+   "n_trades": 7,
+   "hit_rate_gross": 0.8571428571428571,
+   "hit_rate_net": 0.8571428571428571,
+   "exposure": 0.3181818181818182,
+   "avg_size": 0.347089342079299,
+   "n_stopped": 1,
+   "mean_net_per_trade": 0.010538987083971938,
+   "hit_rate_p_value": 0.125
+  },
+  "long_every_window": {
+   "total_return": 0.46360170097187936,
+   "max_drawdown": -0.07498659060957324,
+   "n_decisions": 22,
+   "n_trades": 22,
+   "hit_rate_gross": 0.6818181818181818,
+   "hit_rate_net": 0.5454545454545454,
+   "exposure": 1.0,
+   "avg_size": 1.0,
+   "n_stopped": 0,
+   "mean_net_per_trade": 0.018529849691529286,
+   "hit_rate_p_value": 0.13380050659179688
+  },
+  "buy_and_hold": {
+   "total_return": 0.051379840969763,
+   "max_drawdown": -0.47529679026493876,
+   "n_decisions": 1,
+   "n_trades": 1,
+   "hit_rate_gross": 1.0,
+   "hit_rate_net": null,
+   "exposure": 1.0,
+   "avg_size": 1.0,
+   "n_stopped": 0,
+   "mean_net_per_trade": null,
+   "start": "2025-06-06",
+   "end": "2026-11-25"
+  }
+ },
+ "action_counts": {
+  "technical_only": {
+   "HOLD": 11,
+   "BUY": 11
+  },
+  "llm_full": {
+   "BUY": 8,
+   "HOLD": 14
+  },
+  "llm_masked": {
+   "BUY": 8,
+   "HOLD": 14
+  },
+  "llm_no_text": {
+   "HOLD": 15,
+   "BUY": 5,
+   "SELL": 2
+  }
+ },
+ "veto_counts": {
+  "technical_only": {
+   "none": 22
+  },
+  "llm_full": {
+   "none": 22
+  },
+  "llm_masked": {
+   "none": 22
+  },
+  "llm_no_text": {
+   "none": 22
+  }
+ },
+ "agreement": {
+  "full_vs_masked": {
+   "n": 22,
+   "same_action": 18
+  },
+  "full_vs_no_text": {
+   "n": 22,
+   "same_action": 13
+  },
+  "full_vs_technical": {
+   "n": 22,
+   "same_action": 13
+  },
+  "full_vs_masked_pre_veto": {
+   "n": 22,
+   "same_action": 18
+  }
+ },
+ "gdelt_raw": {
+  "articles": 5500,
+  "seen_after_decision": 301
+ },
+ "llm_calls": {
+  "total": 161,
+  "invalid_attempts": 7,
+  "completion_tokens": 249917,
+  "prompt_tokens": 273073,
+  "by_stage": {
+   "technical": 44,
+   "decision": 66,
+   "extraction": 51
+  }
+ }
+}

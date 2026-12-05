@@ -8,9 +8,9 @@ import pandas as pd
 
 from .backtest import buy_and_hold, simulate_trade, summarize
 from .config import abspath, load_config
-from .evidence import build_edgar_evidence, build_gdelt_evidence
+from .evidence import build_edgar_evidence, build_gdelt_evidence, decision_timestamp
 from .indicators import compute_indicators
-from .ingest import fetch_filing_list, fetch_gdelt_range, fetch_prices_raw, parse_prices
+from .ingest import fetch_filing_list, fetch_gdelt_for_decision, fetch_prices_raw, parse_prices
 from .llm_client import LLMClient
 from .risk import apply_veto, data_ok, days_to_next_earnings, technical_rule
 from .stages import LLM_VARIANTS, DecisionContext, run_llm_decision
@@ -18,19 +18,23 @@ from .validate import validate_identity, validate_prices, validate_timestamps
 from datetime import datetime, timezone
 
 
-def build_world(cfg: dict) -> dict:
+def build_world(cfg: dict, with_evidence: bool = True) -> dict:
     px, events = parse_prices(fetch_prices_raw(cfg))
     px_ind = compute_indicators(px)
     filings = fetch_filing_list(cfg)
-    ev = build_edgar_evidence(cfg, filings)
-    arts = fetch_gdelt_range(cfg, datetime(2025, 5, 1, tzinfo=timezone.utc), datetime(2026, 11, 26, tzinfo=timezone.utc))
-    ev += build_gdelt_evidence(arts)
     cal = json.loads(abspath(cfg, "outputs/decision_dates.json").read_text(encoding="utf-8"))
+    ev: list = []
+    if with_evidence:
+        ev = build_edgar_evidence(cfg, filings)
+        arts: list = []
+        for x in cal["decisions"]:
+            arts += fetch_gdelt_for_decision(cfg, decision_timestamp(x["date"], cfg["decision_time_local"]))
+        ev += build_gdelt_evidence(arts)
     return {"px": px_ind, "events": events, "filings": filings, "evidence": ev, "calendar": cal}
 
 
 def cmd_validate(cfg: dict) -> dict:
-    w = build_world(cfg)
+    w = build_world(cfg, with_evidence=False)
     rep = {"prices": validate_prices(w["px"][["open", "high", "low", "close", "adjclose"]], w["events"]),
            "identity": validate_identity(w["filings"], cfg), "timestamps": validate_timestamps(w["filings"])}
     out = abspath(cfg, "outputs/validation_report.json")
@@ -44,7 +48,7 @@ def _dec_path(cfg: dict, variant: str) -> Path:
 
 
 def cmd_decide(cfg: dict, variants: list[str], limit: int | None) -> None:
-    w = build_world(cfg)
+    w = build_world(cfg, with_evidence=any(v in ("llm_full", "llm_masked") for v in variants))
     client = LLMClient(cfg)
     dates = [x["date"] for x in w["calendar"]["decisions"]][:limit]
     earn = w["calendar"]["earnings_release_dates"]
@@ -72,7 +76,7 @@ def cmd_decide(cfg: dict, variants: list[str], limit: int | None) -> None:
 
 
 def cmd_backtest(cfg: dict) -> dict:
-    w = build_world(cfg)
+    w = build_world(cfg, with_evidence=False)
     px = w["px"]
     H = cfg["horizon_trading_days"]
     results, all_trades = {}, {}

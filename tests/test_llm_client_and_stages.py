@@ -93,3 +93,13 @@ def test_masked_variant_leaks_no_identity(cfg, tmp_path):
     blob = json.dumps(c.calls).lower()
     assert "nvidia" not in blob and "nvda" not in blob
     assert out["ticker"] == "NVDA" and out["action"] == "BUY"
+
+
+def test_unreachable_endpoint_aborts_instead_of_fake_decision(cfg, tmp_path, monkeypatch):
+    import time
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    c = Stub(cfg, tmp_path, [])
+    def boom(payload): raise OSError("unreachable")
+    c._post = boom
+    with pytest.raises(ConnectionError):
+        c.call_json("decision", "t", "2025-06-06", "s", "u", DECISION_SCHEMA, validator)

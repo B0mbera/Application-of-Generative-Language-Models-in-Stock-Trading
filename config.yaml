@@ -22,11 +22,11 @@ calendar:
   earnings_followup: true            # one extra decision at the close of the first trading day after each earnings 8-K
 
 evidence:
-  lookback_days: 30                  # only evidence available in the 30 days before the decision
+  lookback_days: 30                  # filings: only those available in the 30 days before the decision
+  headline_lookback_days: 14         # GDELT headlines: last 14 days (one time-bounded query per decision date)
   max_8k_docs: 4
   max_headlines: 10
   max_doc_chars: 5000
-  gdelt_window_days: 7
 
 llm:
   base_url: "http://100.86.35.106:8092/v1"

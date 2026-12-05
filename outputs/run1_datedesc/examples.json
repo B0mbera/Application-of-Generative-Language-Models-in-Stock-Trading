@@ -1,0 +1,146 @@
+[
+ {
+  "label": "first earnings follow-up trade",
+  "date": "2025-08-28",
+  "kind": "earnings_followup",
+  "action": "BUY",
+  "original_action": null,
+  "confidence": 0.6,
+  "veto": null,
+  "evidence_ids": [
+   "EDGAR-8K-0001045810-25-000207",
+   "EDGAR-8K-0001045810-25-000197",
+   "IND-2025-08-28",
+   "PX-2025-08-28"
+  ],
+  "rationale": "The Q2 FY2026 8-K shows fundamentals still accelerating rather than peaking: revenue of $46.7B (+56% y/y) with Data Center at $41.1B and Blackwell DC revenue up 17% sequentially, plus Q3 guidance of $54.0B (+/-2%) that implies roughly 16% sequential growth even with zero H20 shipments to China assumed (EDGAR-8K-0001045810-25-000207). Gross margin is guided higher to 73.3% GAAP / 73.5% non-GAAP with an exit-year mid-70% target, and the Board added $60.0B to the buyback authorization on Aug 26, which supplies a mechanical bid into the post-earnings window (EDGAR-8K-0001045810-25-000207). The technical read confirms an intact uptrend — close 180.17 is 6.0% above the SMA50 (169.95) and 30% above the SMA200 with SMA50 > SMA200, and RSI14 at 57.6 leaves momentum headroom rather than being overbought (IND-2025-08-28). The main caution is that the reaction day faded from a 184.47 high to close at 180.17 (PX-2025-08-28), i.e. guidance was met rather than blown out, so this is a trend-continuation call rather than a re-rating call; expected 5-day drift of a few percent still clears the ~0.20% round-trip cost. The unrelated Ochoa board resignation is immaterial (EDGAR-8K-0001045810-25-000197).",
+  "risks": [
+   "Q3 guidance of $54.0B was broadly in line with expectations, so there may be no positive surprise catalyst left; the intraday fade from 184.47 to a 180.17 close suggests distribution into strength.",
+   "Price is 6.0% above the SMA50 (169.95); a mean-reversion pullback to that support would be roughly -5.6%, more than offsetting a modest drift gain.",
+   "Guidance explicitly excludes any H20 shipments to China, so export-control or China policy headlines could swing sentiment sharply in either direction.",
+   "Invalidation: a close below the SMA50 near 170, or any negative pre-announcement on AI/data-center order timing, would negate the bullish trend-continuation thesis and argue for exiting."
+  ],
+  "net_return": -0.0219767508095385,
+  "ret_5d_stock": -0.0729865906095732,
+  "size": 0.3760136750563165,
+  "stopped": true,
+  "trace": {
+   "variant": "llm_full",
+   "n_visible": 2,
+   "n_prompt_docs": 2,
+   "evidence_ids_in_prompt": [
+    "EDGAR-8K-0001045810-25-000207",
+    "EDGAR-8K-0001045810-25-000197"
+   ],
+   "extraction_summary": "The evidence is dominated by NVIDIA's Q2 FY2026 8-K filed 2025-08-27 20:22 UTC — i.e., after the prior close and just one day before the 2025-08-28 decision date — which reported $46.7 billion revenue (+56% y/y), 72.7% non-GAAP gross margin, a $54.0 billion Q3 revenue guide that assumes no H20 shipments to China, and a new $60.0 billion buyback authorization. The only other item is an older, immaterial 8-K (2025-08-05) disclosing director Ellen Ochoa's resignation for personal reasons.",
+   "technical": {
+    "ticker": "NVDA",
+    "trend": "uptrend",
+    "momentum": "neutral",
+    "volatility": "normal",
+    "technical_bias": "bullish",
+    "notes": "Close of 180.17 sits 6.0% above the SMA50 of 169.95 and 30.0% above the SMA200 of 138.62, with SMA50 > SMA200, a clean bullish stack that defines an established uptrend. RSI14 at 57.6 is neutral-to-firm rather than overbought (below 70), leaving momentum headroom, while ATR14 of 4.79 (2.66% of close) signals normal volatility, so the 5-day bias is bullish with the SMA50 near 169.95 as the reference support if the 6% extension above it triggers a pullback.",
+    "evidence_ids": [
+     "IND-2025-08-28"
+    ]
+   },
+   "newest_evidence_age_days": 0.98,
+   "days_to_next_earnings": 83
+  }
+ },
+ {
+  "label": "first vetoed decision",
+  "date": "2025-10-24",
+  "kind": "regular",
+  "action": "NO_TRADE",
+  "original_action": "BUY",
+  "confidence": 0.58,
+  "veto": "R1_stale_evidence",
+  "evidence_ids": [
+   "IND-2025-10-24",
+   "PX-2025-10-24"
+  ],
+  "rationale": "The only substantive evidence available is the technical read (IND-2025-10-24), which is unambiguously constructive: the 186.26 close (PX-2025-10-24) sits above both the SMA50 at 179.59 (+3.71%) and the SMA200 at 146.58 (+27.07%), with the SMA50 22.5% above the SMA200 — a clean bullish stack that historically favours continuation rather than reversal over a 5-day window. RSI14 at 55.8 is neutral, so there is no overbought exhaustion to fade, and ATR14 of 5.41 (2.90% of price) means a routine adverse move would only test the SMA50 near 180.85 rather than break the trend structure. Price action corroborates the trend without being stretched: +1.7% over 5 days and +4.5% over 20 days is a grind higher, not a blow-off, and the day closed near its high (187.47) after opening at 183.84. The main reason confidence is not higher is that the extracted-facts set is empty — there is no fundamental, news or catalyst evidence to confirm or contradict the technical picture, so this is a trend-continuation bet on price structure alone. Expected 5-day drift of roughly +1.5% to +2.5% comfortably exceeds the ~0.20% round-trip cost, which justifies taking the position rather than abstaining.",
+  "risks": [
+   "No fundamental or news evidence was extracted, so an earnings print, guidance change, or AI-demand headline could dominate price structure and invalidate the technical read entirely.",
+   "Momentum is only neutral (RSI14 55.8) and the 5-day return is a modest +1.7%; if the trend stalls, a 1-ATR adverse move to ~180.85 would test the SMA50 and could trigger profit-taking.",
+   "A daily close below the SMA50 (~179.59) breaks the stated bullish stack and is the explicit invalidation level for this call.",
+   "NVDA is a high-beta AI-proxy name; a broad mega-cap or semiconductor sentiment reversal would likely overwhelm the stock-specific trend signal within 5 sessions."
+  ],
+  "net_return": 0.0,
+  "ret_5d_stock": 0.0871363226939883,
+  "size": 0.0,
+  "stopped": false,
+  "trace": {
+   "variant": "llm_full",
+   "n_visible": 0,
+   "n_prompt_docs": 0,
+   "evidence_ids_in_prompt": [],
+   "extraction_summary": "No source documents were provided for this analysis window, so there is no verifiable evidence to extract and no facts can be recorded. The evidence situation is therefore empty rather than stale: nothing dated up to or before the 2025-10-24 decision close was supplied, and no claims about NVIDIA can be supported from filings, guidance, or headlines.",
+   "technical": {
+    "ticker": "NVDA",
+    "trend": "uptrend",
+    "momentum": "neutral",
+    "volatility": "normal",
+    "technical_bias": "bullish",
+    "notes": "Close of 186.26 sits above both the SMA50 (179.59, +3.71%) and the SMA200 (146.58, +27.07%), with the SMA50 itself 22.5% above the SMA200, a clean bullish stack that argues for continuation over the next 5 trading days. RSI14 at 55.8 is neutral — neither overbought nor oversold — leaving room to run, while ATR14 of 5.41 (2.90% of close) is normal volatility, so a 1-ATR adverse move (~180.85) would only test the SMA50 rather than break the trend.",
+    "evidence_ids": [
+     "IND-2025-10-24"
+    ]
+   },
+   "newest_evidence_age_days": null,
+   "days_to_next_earnings": 26
+  }
+ },
+ {
+  "label": "first regular-date trade",
+  "date": "2026-09-25",
+  "kind": "regular",
+  "action": "BUY",
+  "original_action": null,
+  "confidence": 0.58,
+  "veto": null,
+  "evidence_ids": [
+   "EDGAR-8K-0001045810-26-000073",
+   "EDGAR-8K-0001045810-26-000078",
+   "GDELT-216E1F96",
+   "IND-2026-09-25",
+   "PX-2026-09-25"
+  ],
+  "rationale": "The fundamental record is decisively positive: Q2 FY27 revenue of $96.2B (+106% y/y, +18% q/q) with 75.0% gross margins and a Q3 guide of $108.0B ±2% that explicitly excludes any China Data Center compute revenue, i.e. embedded upside optionality (EDGAR-8K-0001045810-26-000073). That is reinforced by ~$26.0B returned to shareholders with ~$99.0B of authorization remaining, the Vera Rubin ramp at CoreWeave/Google Cloud/Azure/OCI/Nebius, and the announced $500B+ third-party AI infrastructure capital coalition, all of which support continued demand visibility over a 5-day window. The technical read is a clean bullish stack — close 225.07 above SMA50 215.98 and SMA200 199.47, RSI14 55.2 (not overbought), ATR14 5.87 — implying a ~13-point 5-day swing band with the SMA50 as first support (IND-2026-09-25). Incremental demand confirmation from the Colossus 2 headline is low-magnitude and unconfirmed, so it only adds marginal support (GDELT-216E1F96). Confidence is held modest because the earnings catalyst is likely already partly discounted (20-day return -1.3% despite the +1.3% 5-day move), so the edge is trend continuation plus fundamental support rather than a fresh re-rating, and it clears the 0.20% round-trip cost only if the uptrend holds.",
+  "risks": [
+   "Catalyst staleness: the strong Q2 print and $108B guide may already be in the price — the flat-to-negative 20-day return (-1.3%) shows no follow-through, so a drift lower is as likely as continuation.",
+   "Invalidation trigger: a daily close below the SMA50 at 215.98 (about -4.1%) would break the bullish stack and negate the long thesis within the 5-day horizon.",
+   "Financing/demand-quality risk: the $500B AI infrastructure capital mobilization is subject to definitive agreements, and any skepticism about circular or debt-funded AI capex could compress the multiple quickly.",
+   "Policy and deal risk: China export rules remain an unpriced swing factor, and the ~$11.9B Hugging Face acquisition carries regulatory and integration uncertainty into 1H 2027 (EDGAR-8K-0001045810-26-000078)."
+  ],
+  "net_return": 0.0143569897801165,
+  "ret_5d_stock": 0.0394543445819131,
+  "size": 0.3833197440878367,
+  "stopped": false,
+  "trace": {
+   "variant": "llm_full",
+   "n_visible": 3,
+   "n_prompt_docs": 3,
+   "evidence_ids_in_prompt": [
+    "GDELT-216E1F96",
+    "EDGAR-8K-0001045810-26-000078",
+    "EDGAR-8K-0001045810-26-000073"
+   ],
+   "extraction_summary": "The evidence is dominated by two filings: the August 26, 2026 8-K reporting Q2 FY2027 revenue of $96.2 billion (up 106% year over year) with Q3 guidance of $108.0 billion and $26.0 billion returned to shareholders, and the September 3, 2026 8-K announcing a definitive agreement to acquire Hugging Face for roughly $11.9 billion plus a $1.0 billion retention program. The newest item is a same-day (2026-09-25) GDELT headline about SpaceXAI doubling its Nvidia chip count at Colossus 2, which is unverified by any filing and therefore carries low weight.",
+   "technical": {
+    "ticker": "NVDA",
+    "trend": "uptrend",
+    "momentum": "neutral",
+    "volatility": "normal",
+    "technical_bias": "bullish",
+    "notes": "The close of 225.07 sits above both the SMA50 (215.98, +4.21%) and the SMA200 (199.47, +12.83%), with the SMA50 itself 8.28% above the SMA200, a clean bullish stack that supports continuation over the next 5 trading days. RSI14 at 55.2 is neutral rather than overbought, leaving headroom before the >70 threshold, and ATR14 of 5.87 (2.61% of close) is normal volatility, implying roughly a 13-point (ATR x sqrt(5)) expected 5-day swing band around 225.07 with pullbacks toward the 215.98 SMA50 as the first support.",
+    "evidence_ids": [
+     "IND-2026-09-25"
+    ]
+   },
+   "newest_evidence_age_days": 0.44,
+   "days_to_next_earnings": 53
+  }
+ }
+]

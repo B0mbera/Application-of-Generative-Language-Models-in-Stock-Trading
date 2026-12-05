@@ -76,7 +76,8 @@ def run_llm_decision(client: LLMClient, cfg: dict, ctx: DecisionContext, variant
     t_ticker = "XXXX" if masked else cfg["ticker"]
     company = "Company X" if masked else cfg["company_name"]
     ts = decision_timestamp(d, cfg["decision_time_local"])
-    vis = visible_evidence(ctx.evidence_all, ts, cfg["evidence"]["lookback_days"])   # <- point-in-time gate
+    vis = visible_evidence(ctx.evidence_all, ts, cfg["evidence"]["lookback_days"],
+                            cfg["evidence"]["headline_lookback_days"])   # <- point-in-time gate
     chosen = select_for_prompt(vis, cfg) if use_text else []
     ind_id, px_id = f"IND-{d}", f"PX-{d}"
     ind_txt, px_txt = snapshot_text(ctx.row, masked)

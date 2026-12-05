@@ -1,8 +1,7 @@
 """Download and cache every raw input once (prices, EDGAR docs, GDELT)."""
 import sys
-from datetime import datetime, timedelta, timezone
 from pipeline.config import load_config
-from pipeline.ingest import fetch_prices_raw, fetch_filing_list, fetch_filing_text, fetch_gdelt_range
+from pipeline.ingest import fetch_prices_raw, fetch_filing_list, fetch_filing_text
 
 cfg = load_config()
 what = sys.argv[1] if len(sys.argv) > 1 else "all"
@@ -14,7 +13,11 @@ if what in ("all", "sec"):
         fetch_filing_text(cfg, r.accessionNumber, r.primaryDocument)
         print("8-K", r.accessionNumber, r.available_at)
 if what in ("all", "gdelt"):
-    start = datetime(2025, 5, 1, tzinfo=timezone.utc)
-    end = datetime(2026, 11, 26, tzinfo=timezone.utc)
-    arts = fetch_gdelt_range(cfg, start, end)
-    print("gdelt articles", len(arts))
+    import json
+    from pipeline.config import abspath
+    from pipeline.evidence import decision_timestamp
+    from pipeline.ingest import fetch_gdelt_for_decision
+    cal = json.loads(abspath(cfg, "outputs/decision_dates.json").read_text(encoding="utf-8"))
+    for x in cal["decisions"]:
+        arts = fetch_gdelt_for_decision(cfg, decision_timestamp(x["date"], cfg["decision_time_local"]))
+        print("gdelt", x["date"], len(arts), flush=True)

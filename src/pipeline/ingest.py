@@ -132,20 +132,24 @@ def fetch_gdelt_window(cfg: dict, start: datetime, end: datetime) -> list[dict]:
     cache = abspath(cfg, cfg["data"]["cache_dir"]) / "gdelt" / f"{key}.json"
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
-    params = {"query": 'Nvidia sourcelang:english', "mode": "artlist", "maxrecords": 75, "format": "json",
-              "startdatetime": f"{start:%Y%m%d%H%M%S}", "enddatetime": f"{end:%Y%m%d%H%M%S}", "sort": "datedesc"}
+    params = {"query": 'Nvidia sourcelang:english', "mode": "artlist", "maxrecords": 250, "format": "json",
+              "startdatetime": f"{start:%Y%m%d%H%M%S}", "enddatetime": f"{end:%Y%m%d%H%M%S}", "sort": "hybridrel"}
     arts: list[dict] | None = None
-    for attempt in range(6):
+    for attempt in range(12):
         time.sleep(5.5)  # GDELT: max 1 request / 5 s
-        r = requests.get("https://api.gdeltproject.org/api/v2/doc/doc", params=params,
-                         headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        try:
+            r = requests.get("https://api.gdeltproject.org/api/v2/doc/doc", params=params,
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
+        except requests.RequestException:
+            time.sleep(20 * (attempt + 1))
+            continue
         if r.status_code == 200 and r.text.strip().startswith("{"):
             arts = r.json().get("articles", [])
             break
         if r.status_code == 200 and not r.text.strip():
             arts = []
             break
-        time.sleep(10 * (attempt + 1))
+        time.sleep(20 * (attempt + 1))
     if arts is None:
         raise RuntimeError(f"GDELT failed for {key}")
     cache.parent.mkdir(parents=True, exist_ok=True)
@@ -153,14 +157,11 @@ def fetch_gdelt_window(cfg: dict, start: datetime, end: datetime) -> list[dict]:
     return arts
 
 
-def fetch_gdelt_range(cfg: dict, start: datetime, end: datetime) -> list[dict]:
-    step = timedelta(days=cfg["evidence"]["gdelt_window_days"])
-    out, cur = [], start
-    while cur < end:
-        nxt = min(cur + step, end)
-        out.extend(fetch_gdelt_window(cfg, cur, nxt))
-        cur = nxt
-    return out
+def fetch_gdelt_for_decision(cfg: dict, decision_ts: datetime) -> list[dict]:
+    """Headlines first seen in [decision_ts - headline_lookback_days, decision_ts]; the API query itself is
+    time-bounded by the decision moment (a second, independent point-in-time safeguard)."""
+    days = cfg["evidence"]["headline_lookback_days"]
+    return fetch_gdelt_window(cfg, decision_ts - timedelta(days=days), decision_ts)
 
 
 def stable_id(prefix: str, s: str) -> str:

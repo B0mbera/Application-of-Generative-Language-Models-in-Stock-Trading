@@ -43,10 +43,13 @@ def decision_timestamp(d: date | str, local_close: str = "16:00") -> datetime:
     return datetime(d.year, d.month, d.day, hh, mm, tzinfo=NY).astimezone(timezone.utc)
 
 
-def visible_evidence(evs: list[Evidence], decision_ts: datetime, lookback_days: int | None = None) -> list[Evidence]:
+def visible_evidence(evs: list[Evidence], decision_ts: datetime, lookback_days: int | None = None,
+                     headline_lookback_days: int | None = None) -> list[Evidence]:
     """Strict point-in-time filter: available_at <= decision_ts (and within lookback). Newest first."""
+    def lb(e: Evidence) -> int | None:
+        return headline_lookback_days if (e.source == "GDELT" and headline_lookback_days is not None) else lookback_days
     out = [e for e in evs if e.available_at <= decision_ts
-           and (lookback_days is None or (decision_ts - e.available_at).days <= lookback_days)]
+           and (lb(e) is None or (decision_ts - e.available_at).days <= lb(e))]
     return sorted(out, key=lambda e: e.available_at, reverse=True)
 
 

@@ -5,6 +5,8 @@ ATR stop is touched on the daily low (long) / high (short). Gaps through the sto
 per side on traded notional (= position size), i.e. 2*cost per round trip.
 """
 from __future__ import annotations
+from math import comb
+
 import numpy as np
 import pandas as pd
 
@@ -52,6 +54,14 @@ def equity_stats(returns: list[float]) -> dict:
     return {"total_return": float(eq[-1] - 1), "max_drawdown": float((eq / peak - 1).min())}
 
 
+def sign_test_p(k: int, n: int) -> float | None:
+    """Two-sided exact binomial (sign) test of k successes in n trials against p=0.5."""
+    if n == 0:
+        return None
+    tail = sum(comb(n, i) for i in range(0, min(k, n - k) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
 def summarize(trades: list[dict]) -> dict:
     """Metrics over a variant's trade list (flat decisions included, with 0 return)."""
     taken = [t for t in trades if t["side"] != 0]
@@ -66,6 +76,7 @@ def summarize(trades: list[dict]) -> dict:
         "avg_size": float(np.mean([t["size"] for t in taken])) if taken else 0.0,
         "n_stopped": int(sum(t["stopped"] for t in taken)),
         "mean_net_per_trade": float(np.mean([t["net"] for t in taken])) if taken else 0.0,
+        "hit_rate_p_value": sign_test_p(int(sum(dir_correct)), len(dir_correct)),
     })
     return s
 

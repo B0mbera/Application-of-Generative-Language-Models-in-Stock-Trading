@@ -55,6 +55,7 @@ class LLMClient:
         """Returns (validated object or None, list of error strings from the last failed attempt)."""
         feedback = ""
         errors: list[str] = []
+        transport_failures = 0
         for attempt in range(self.c["max_retries"] + 1):
             payload = self._payload(system, user, schema, stage, feedback)
             sha = self._sha(payload)
@@ -70,6 +71,7 @@ class LLMClient:
             except Exception as ex:  # network/server failure is logged, then retried
                 content, reasoning, usage = "", "", {}
                 errors = [f"transport: {ex}"]
+                transport_failures += 1
                 self._append({"ts": datetime.now(timezone.utc).isoformat(), "stage": stage, "variant": variant,
                               "decision_date": decision_date, "attempt": attempt, "valid": False,
                               "errors": errors, "request_sha": sha})
@@ -96,4 +98,7 @@ class LLMClient:
                 return obj, []
             feedback = ("\n\nYour previous answer was rejected by the validator: " + "; ".join(errors[:5]) +
                         ". Fix these problems and answer again with valid JSON.")
+        if transport_failures == self.c["max_retries"] + 1:
+            # endpoint unreachable: abort the run instead of recording a fake "invalid output" decision
+            raise ConnectionError(f"LLM endpoint unreachable: {errors}")
         return None, errors

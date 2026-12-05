@@ -68,3 +68,10 @@ def test_equity_stats_and_summary():
           {"date": "b", "side": 0, "net": 0.0, "gross": 0.0, "size": 0, "stopped": False}]
     m = summarize(tr)
     assert m["n_trades"] == 1 and m["exposure"] == 0.5 and m["hit_rate_gross"] == 1.0
+
+
+def test_sign_test():
+    from pipeline.backtest import sign_test_p
+    assert sign_test_p(5, 10) == 1.0
+    assert sign_test_p(10, 10) == pytest.approx(2 / 1024)
+    assert sign_test_p(0, 0) is None

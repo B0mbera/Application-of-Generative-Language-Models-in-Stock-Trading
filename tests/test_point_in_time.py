@@ -43,3 +43,15 @@ def test_select_for_prompt_caps(cfg):
     out = select_for_prompt(visible_evidence(evs, ts), cfg)
     assert sum(e.source == "GDELT" for e in out) == cfg["evidence"]["max_headlines"]
     assert sum(e.source == "EDGAR-8K" for e in out) == cfg["evidence"]["max_8k_docs"]
+
+
+def test_gdelt_article_seen_after_decision_is_dropped():
+    from pipeline.evidence import build_gdelt_evidence
+    arts = [{"url": "http://a", "title": "Nvidia stock rises", "seendate": "20250607T001500Z", "domain": "x.com"},
+            {"url": "http://b", "title": "Nvidia unveils chip", "seendate": "20250605T120000Z", "domain": "y.com"},
+            {"url": "http://c", "title": "Weather report", "seendate": "20250605T120000Z", "domain": "z.com"}]
+    evs = build_gdelt_evidence(arts)
+    assert len(evs) == 2                                             # off-topic title filtered
+    vis = visible_evidence(evs, decision_timestamp("2025-06-06"))
+    assert [e.url for e in vis] == ["http://b"]                      # seen 00:15 UTC on 06-07 is in the future
+    assert all(e.quality == "approximate" for e in evs)

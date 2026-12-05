@@ -1,0 +1,35 @@
+{
+ "prices": {
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "large genuine move 2026-11-23 (+31.5%); kept, flagged"
+  ],
+  "rows": 735,
+  "first": "2024-01-02",
+  "last": "2026-12-04",
+  "splits": [
+   {
+    "date": "2024-06-10",
+    "numerator": 10.0,
+    "denominator": 1.0
+   }
+  ],
+  "dividend_events": 12
+ },
+ "identity": {
+  "ok": true,
+  "entity": {
+   "name": "NVIDIA CORP",
+   "cik": "0001045810",
+   "tickers": [
+    "NVDA"
+   ]
+  }
+ },
+ "timestamps": {
+  "ok": true,
+  "errors": [],
+  "n": 1002
+ }
+}
